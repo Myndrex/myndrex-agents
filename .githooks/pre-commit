@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+git diff --cached --check
+if ! git diff --quiet -- src tests examples pyproject.toml; then
+  echo "Stage or stash remaining source and test edits before committing."
+  exit 1
+fi
+python -m unittest discover -s tests
