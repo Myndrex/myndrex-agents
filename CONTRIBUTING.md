@@ -42,6 +42,20 @@ The hosted workflow is configured for Python 3.11 through 3.14 on pushes and
 pull requests. Those checks require a configured private repository. The local
 hook still runs without one.
 
+## Optional provider checks
+
+Install the wheel and the openai and anthropic Python SDKs into a separate
+environment. Supply OPENAI_API_KEY and ANTHROPIC_API_KEY through the local
+process environment only. Set OPENAI_MODEL and ANTHROPIC_MODEL to select
+models available to the account. Keep all provider settings outside Git.
+
+Run `python -I scripts/check_providers.py --live` only with approval for
+billable calls. Each configured provider receives one fictional classification
+request. The script checks the selected tool waits for review and runs exactly
+once after a simulated approval. Missing credentials or failures produce a
+nonzero exit. Neither response text nor exception messages are printed.
+This check is excluded from CI and the default offline suite.
+
 ## Review before committing
 
 Keep policy separate from business logic. Bump Tool.revision if callback
