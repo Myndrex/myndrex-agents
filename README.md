@@ -4,20 +4,21 @@ Build a Python agent whose tools have explicit limits. Let it calculate, route a
 document or draft a result, then pause before a named reviewer authorises a
 specific action. A SQLite file can keep the request alive across restarts.
 
-For Python developers embedding workflows in an existing service, script or job.
-Version 0.1.0 requires Python 3.11+ and has no third-party runtime dependencies.
-This is a private evaluation release. Only authorised recipients may use it.
+You can embed these workflows in a Python service, script or scheduled job.
+Version 0.1.1 requires Python 3.11+ and has no third-party runtime dependencies.
 
 ## Install
 
-From the project root with the supplied wheel in `dist/`, run one offline command.
+Install the wheel from the [v0.1.1 release](https://github.com/Myndrex/myndrex-agents/releases/tag/v0.1.1).
 
 ```shell
-python -m pip install --no-index ./dist/myndrex_agents-0.1.0-py3-none-any.whl
+python -m pip install https://github.com/Myndrex/myndrex-agents/releases/download/v0.1.1/myndrex_agents-0.1.1-py3-none-any.whl
 ```
 
-From a source-only checkout, use `python -m pip install .` instead. A source
-build needs setuptools 77 or later. The wheel needs no build tools.
+For offline installation, download the wheel and run
+`python -m pip install --no-index ./myndrex_agents-0.1.1-py3-none-any.whl`
+in the download directory. To build from a source checkout, run
+`python -m pip install .` from the repository root. This requires setuptools 77 or later.
 
 ## First workflow
 
@@ -40,8 +41,10 @@ to the tool and saves its return value under the step name.
 
 ## Try three offline examples
 
-Run these commands from the project root after installation. All data and
-decisions are fictional. The examples need no accounts or network connection.
+Download and extract the [source archive](https://github.com/Myndrex/myndrex-agents/releases/download/v0.1.1/myndrex_agents-0.1.1.tar.gz)
+or clone the repository to get the examples. Run these commands from the
+project root after installation. All data and decisions are fictional.
+The examples need no accounts or network connection.
 
 ```shell
 python examples/invoice_approval.py
@@ -84,4 +87,10 @@ for the local commit hook and clean install check.
 
 - [Function reference and provider integration](docs/api.md)
 - [Execution model and failure handling](docs/architecture.md)
-- [Change log](CHANGELOG.md) and [licence](LICENSE)
+- [Change log](CHANGELOG.md)
+
+## Licence
+
+Copyright 2026 Myndrex Artificial Intelligence Developing Services
+
+Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE).

@@ -8,10 +8,14 @@ dynamic = ["version"]
 description = "Run bounded Python agent workflows with named approvals and durable action records."
 requires-python = ">=3.11"
 readme = "README.md"
-license = "LicenseRef-Myndrex-Private"
-license-files = ["LICENSE"]
-classifiers = ["Private :: Do Not Upload"]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Myndrex/myndrex-agents"
+Documentation = "https://github.com/Myndrex/myndrex-agents/blob/main/docs/api.md"
+Changelog = "https://github.com/Myndrex/myndrex-agents/blob/main/CHANGELOG.md"
 
 [tool.setuptools.dynamic]
 version = {attr = "myndrex_agents.__version__"}

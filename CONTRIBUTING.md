@@ -1,8 +1,7 @@
 # Local development
 
-Use Python 3.11 or later with Git. The repository deliberately contains no
-customer assets, local configuration or hosted service credentials. Use invented
-inputs in every test. Do not push, publish or share this private build.
+Use Python 3.11 or later with Git. Use fictional inputs in tests and examples.
+Keep customer data, local configuration and provider credentials out of Git.
 
 ## Edit and test
 
@@ -30,7 +29,7 @@ python -m mypy src examples scripts
 python -m coverage run -m unittest discover -s tests
 python -m coverage report -m --fail-under=90
 python -m build --no-isolation
-python scripts/verify_release.py dist/myndrex_agents-0.1.0-py3-none-any.whl
+python scripts/verify_release.py dist/myndrex_agents-0.1.1-py3-none-any.whl
 ```
 
 The release check creates a new virtual environment, installs the local wheel
@@ -39,8 +38,7 @@ and launches the three examples independently. It copies no package source into
 the test directory. It discards the environment afterwards.
 
 The hosted workflow is configured for Python 3.11 through 3.14 on pushes and
-pull requests. Those checks require a configured private repository. The local
-hook still runs without one.
+pull requests. The local hook also works offline.
 
 ## Optional provider checks
 

@@ -64,7 +64,7 @@ def verify(wheel: Path) -> None:
             "import sys, pathlib, importlib.metadata as md, myndrex_agents as a; "
             "assert sys.prefix != sys.base_prefix; "
             "assert pathlib.Path(a.__file__).resolve().is_relative_to(pathlib.Path(sys.prefix).resolve()); "
-            "assert md.version('myndrex-agents') == a.__version__ == '0.1.0'; "
+            "assert md.version('myndrex-agents') == a.__version__ == '0.1.1'; "
             "print('Verified installed wheel', a.__version__, 'on Python', sys.version.split()[0])",
         )
         execute("-m", "unittest", "discover", "-s", "tests", "-v")
