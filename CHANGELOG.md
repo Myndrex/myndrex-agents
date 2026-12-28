@@ -1,5 +1,17 @@
 # Change log
 
+## 0.2.0 — 28 December 2026
+
+- Train a local text router with abstention and evaluate labelled cases.
+- Search Arabic and English passages and validate generated citations.
+- Verify structured fields against document lines and check model proposals.
+- Compose specialist workflows with explicit handoffs and persistent approvals.
+- Mask common contact details, validate JSON and record model latency, usage
+  and estimated cost when prices are supplied.
+- Stream provisional text from OpenAI and Anthropic adapters.
+- Add three offline examples, a regression benchmark and optional live checks
+  for cited answers and document extraction.
+
 ## 0.1.1 — 28 December 2026
 
 - Release the Python library under Apache 2.0 with the licence and copyright

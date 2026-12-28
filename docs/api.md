@@ -1,6 +1,7 @@
 # Function reference
 
-Import public names from `myndrex_agents`. Use synchronous Python functions.
+Import workflow names from `myndrex_agents`. See the [developer guide](capabilities.md)
+for classification, retrieval, extraction, teams, evaluation and monitoring.
 A step name, tool name, agent name or input reference must be an ASCII Python
 identifier. Use JSON-compatible data with string object keys and finite numbers.
 
@@ -12,7 +13,7 @@ identifier. Use JSON-compatible data with string object keys and finite numbers.
 | `Step(name, tool, reads=(), alternatives=(), instruction="")` | Pass only the named top-level values. Save the result under `name`. For routing, provide both alternatives and an instruction. |
 | `Approval(tool, person)` | Require a specific case-sensitive principal for one tool. Use the same identifier as the host's authenticated identity system. |
 | `Policy(automatic=(), approvals=())` | Declare each permitted tool once. A tool must be either automatic or gated. |
-| `Agent(name, steps, policy)` | Validate the plan before starting. Steps must have unique output names. Only earlier results may be consumed. |
+| `Agent(name, steps, policy, revision="")` | Validate the plan before starting. Steps must have unique output names. Only earlier results may be consumed. Change the revision when the plan's behaviour changes. |
 | `agent.fingerprint` | Digest of the declared plan, input bindings, routing instructions, tool names, revisions and permissions. |
 
 If a tool occurs in multiple steps, reuse the same Tool object. No tools may be
@@ -56,6 +57,13 @@ For example, in the [intake workflow](../examples/document_intake.py), pass
 `model=OpenAI(configured_client, model_id)` or
 `model=Anthropic(configured_client, model_id)` to Runner. The host provides the
 matching provider SDK, configured client, model identifier and timeout policy.
-Only routed steps call a model. No provider SDK is required for offline use.
+The runner calls a model for routed steps. Tools can also call models directly.
+No provider SDK is required for offline use.
 Incomplete or empty responses raise ModelError when calling an adapter directly.
 The default suite tests the provider contracts using local stand-ins.
+
+Both provider adapters offer `complete_with_usage(prompt)` returning a
+`Completion` with text and optional input and output token counts.
+`stream(prompt)` yields provisional text fragments. Consume the iterator to
+completion to detect failure or truncation. Close it if you stop reading early.
+The runner uses complete responses for tool selection.

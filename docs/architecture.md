@@ -1,7 +1,7 @@
 # Execution model
 
-The public API is exported from `myndrex_agents`. Four modules keep the
-decision rules independent from the host application.
+The root package exports the workflow API. Import the optional capabilities
+from their own modules. All modules run in the host process.
 
 | Module | Responsibility |
 |---|---|
@@ -9,6 +9,13 @@ decision rules independent from the host application.
 | runtime | Steps through a plan, selects permitted tools, checks decisions and dispatches callbacks. |
 | models | One text interface with offline, OpenAI and Anthropic implementations. |
 | records | SQLite transactions for current state and ordered events. |
+| orchestration | Compile ordered specialist handoffs into one plan with a shared approval lifecycle. |
+| classification | Learn local text categories from labelled examples and abstain on uncertain inputs. |
+| retrieval | Rank passages with BM25 and check the source of a generated quote. |
+| intelligence | Validate labelled fields against source lines and optional model proposals. |
+| guardrails | Limit text, mask selected contact patterns and validate JSON replies. |
+| observability | Record bounded model call metadata and optional cost estimates. |
+| evaluation | Compare predicted routes, source identifiers and abstentions with expected outcomes. |
 
 ## One action, one approval
 

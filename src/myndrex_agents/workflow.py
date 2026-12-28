@@ -121,6 +121,7 @@ class Agent:
     name: str
     steps: tuple[Step, ...]
     policy: Policy
+    revision: str = ""
 
     def __post_init__(self) -> None:
         _name(self.name)
@@ -143,7 +144,7 @@ class Agent:
     @property
     def fingerprint(self) -> str:
         """Bind approvals to the declared plan including handler revisions."""
-        return digest(
+        plan = digest(
             [
                 self.name,
                 [
@@ -157,3 +158,4 @@ class Agent:
                 ],
             ]
         )
+        return digest([plan, self.revision]) if self.revision else plan

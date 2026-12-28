@@ -4,7 +4,7 @@ from .models import Anthropic, Model, ModelError, Offline, OpenAI
 from .runtime import Review, Run, Runner, StateError
 from .workflow import Agent, Approval, Policy, Step, Tool
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 
 __all__ = [
     "Agent",

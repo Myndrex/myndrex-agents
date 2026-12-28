@@ -9,7 +9,15 @@ import venv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLES = ("invoice_approval", "leave_request", "document_intake")
+EXAMPLES = (
+    "invoice_approval",
+    "leave_request",
+    "document_intake",
+    "policy_search",
+    "procurement",
+    "document_review",
+    "benchmark",
+)
 
 
 def verify(wheel: Path) -> None:
@@ -45,7 +53,12 @@ def verify(wheel: Path) -> None:
         clean["PIP_CONFIG_FILE"] = os.devnull
 
         def execute(*args: str) -> None:
-            subprocess.run([str(python), "-I", "-B", *args], cwd=checks, env=clean, check=True)
+            subprocess.run(
+                [str(python), "-I", "-B", "-X", "utf8", *args],
+                cwd=checks,
+                env=clean,
+                check=True,
+            )
 
         execute(
             "-m",
@@ -64,14 +77,14 @@ def verify(wheel: Path) -> None:
             "import sys, pathlib, importlib.metadata as md, myndrex_agents as a; "
             "assert sys.prefix != sys.base_prefix; "
             "assert pathlib.Path(a.__file__).resolve().is_relative_to(pathlib.Path(sys.prefix).resolve()); "
-            "assert md.version('myndrex-agents') == a.__version__ == '0.1.1'; "
+            "assert md.version('myndrex-agents') == a.__version__ == '0.2.0'; "
             "print('Verified installed wheel', a.__version__, 'on Python', sys.version.split()[0])",
         )
         execute("-m", "unittest", "discover", "-s", "tests", "-v")
         for example in EXAMPLES:
             print(f"Running {example}", flush=True)
             execute(str(Path("examples") / f"{example}.py"))
-        print("Clean installation, tests and three examples passed.")
+        print("Clean installation, tests, six examples and benchmark passed.")
 
 
 if __name__ == "__main__":
